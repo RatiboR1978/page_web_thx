@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Вы зарегистрированы — вебинар TSSS AI</title>
+  <meta name="description"
+    content="Вы зарегистрированы на вебинар «Нейросети: от навыка к заработку» 27 августа в 19:00 МСК. Остался один шаг — выберите мессенджер, чтобы получить ссылку и подарок.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Вы зарегистрированы — Нейросети: от навыка к заработку">
+  <meta property="og:description"
+    content="Остался один шаг: выберите мессенджер, чтобы получить ссылку на эфир и подарок.">
+  <meta property="og:image" content="assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon.png">
+
+  <!-- TODO: перед переносом на ГетКурс заменить на локальные woff2 в assets/fonts/ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+
+  <!-- Сброс дефолтного отступа браузера у body (обычно 8px). Он живёт здесь,
+       а не в css/*.css: те файлы уйдут на ГетКурс как есть, где body — общий
+       для всей чужой страницы, и глобальный сброс там делать не наше дело.
+       У ГетКурса своя тема уже гасит этот отступ; это только для локального
+       превью этого файла в браузере. -->
+  <style>
+    body {
+      margin: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Вся страница живёт внутри .tsss-page: на ГетКурсе этот блок вставляется
+       целиком, и ни один селектор проекта не выходит за его пределы. -->
+  <div class="tsss-page">
+
+    <section class="tsss-hero tsss-hero--with-bg" id="tsss-hero">
+      <div class="tsss-container tsss-hero__inner">
+
+        <div class="tsss-hero__content">
+
+          <a class="tsss-logo tsss-hero__logo" href="#tsss-hero" aria-label="TSSS AI — на главную">
+            <picture>
+              <source srcset="assets/img/logo.webp" type="image/webp">
+              <img class="tsss-logo__img" src="assets/img/logo.png" alt="TSSS AI" width="792" height="934"
+                onerror="this.closest('.tsss-hero__logo').style.display='none'">
+            </picture>
+          </a>
+
+          <p class="tsss-hero__eyebrow">
+            <span class="tsss-hero__eyebrow-date">27 августа, 19:00 МСК</span>
+          </p>
+
+          <h1 class="tsss-hero__title">
+            <span class="tsss-hero__title-line">Вы зарегистрированы на вебинар</span>
+            <span class="tsss-hero__title-accent">«Нейросети: от навыка к заработку»</span>
+          </h1>
+
+        </div>
+
+        <!-- Мобильная иллюстрация: на десктопе скрыта, там та же сцена работает фоном секции -->
+        <div class="tsss-hero__media">
+          <img class="tsss-hero__img" src="assets/img/exec-6a95fca8-2097-4913-81cb-a1cfe33183a4.png" alt="" width="1672"
+            height="941" fetchpriority="high" onerror="this.closest('.tsss-hero__media').style.display='none'">
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== ОСТАЛСЯ ОДИН ШАГ ==================== -->
+    <section class="tsss-section tsss-section--light tsss-step" id="tsss-step">
+      <div class="tsss-container tsss-step__inner">
+
+        <div class="tsss-step__content">
+          <h2 class="tsss-section__title">Остался один шаг</h2>
+
+          <p class="tsss-section__lead">
+            Ссылка на эфир и подарок «20 идей, как заработать на нейросетях уже в этом месяце» придут в мессенджер.
+            Выберите удобный:
+          </p>
+
+          <!-- TODO: подставить рабочие ссылки на подписку в Telegram / ВКонтакте / MAX -->
+          <div class="tsss-step__choice">
+            <a class="tsss-btn tsss-btn--primary tsss-step__btn tsss-step__btn--telegram" href="#"
+              data-tsss-messenger="telegram">
+              <img class="tsss-step__btn-icon" src="assets/img/Logo.png" alt="" width="1000" height="1000"
+                aria-hidden="true" onerror="this.style.display='none'">
+              Telegram
+            </a>
+            <a class="tsss-btn tsss-btn--primary tsss-step__btn tsss-step__btn--vk" href="#" data-tsss-messenger="vk">
+              <img class="tsss-step__btn-icon" src="assets/img/icons8-вконтакте-96.png" alt="" width="96" height="96"
+                aria-hidden="true" onerror="this.style.display='none'">
+              ВКонтакте
+            </a>
+            <a class="tsss-btn tsss-btn--primary tsss-step__btn tsss-step__btn--max" href="#" data-tsss-messenger="max">
+              <img class="tsss-step__btn-icon" src="assets/img/Max_logo-128x128.png" alt="" width="128" height="128"
+                aria-hidden="true" onerror="this.style.display='none'">
+              MAX
+            </a>
+          </div>
+
+          <p class="tsss-step__note">
+            <img class="tsss-step__note-icon" src="assets/img/webinar-gift-blue.png" alt="" width="250" height="250"
+              aria-hidden="true" onerror="this.style.display='none'">
+            <span class="tsss-step__note-text">10 секунд. Без этого ссылка до вас не дойдёт.</span>
+          </p>
+        </div>
+
+        <div class="tsss-step__media">
+          <img class="tsss-step__img" src="assets/img/webinar-gift-pdf-cover.jpg"
+            alt="Обложка PDF «20 идей, как заработать на нейросетях уже в этом месяце»" width="822" height="1166"
+            onerror="this.closest('.tsss-step__media').style.display='none'">
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== ЧТО ДАЛЬШЕ ==================== -->
+    <section class="tsss-section tsss-section--dark tsss-next" id="tsss-next">
+      <div class="tsss-container tsss-next__inner">
+
+        <div class="tsss-next__content">
+          <h2 class="tsss-section__title">Что дальше</h2>
+
+          <p class="tsss-section__text">
+            Сейчас: подписываетесь и забираете подарок. А 27 августа за час до эфира пришлем ссылку и напоминание.
+            Запись получают только те, кто был на нём.
+          </p>
+        </div>
+
+        <div class="tsss-next__media">
+          <img class="tsss-next__img" src="assets/img/thanks-whats-next-illustration.png" alt="" width="720"
+            height="720" onerror="this.closest('.tsss-next__media').style.display='none'">
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+</body>
+
+</html>

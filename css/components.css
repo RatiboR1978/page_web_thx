@@ -1,0 +1,272 @@
+/* ============================================================
+   COMPONENTS — переиспользуемые блоки: кнопка, логотип, модалка, форма.
+   Именование строго БЭМ: tsss-блок__элемент--модификатор.
+   ============================================================ */
+
+/* ---------- Кнопка ---------- */
+
+.tsss-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--tsss-space-2);
+  padding: 1.4rem 2.75rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 1.0625rem;
+  font-weight: var(--tsss-fw-bold);
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    transform var(--tsss-transition),
+    box-shadow var(--tsss-transition),
+    background-color var(--tsss-transition),
+    border-color var(--tsss-transition),
+    filter var(--tsss-transition);
+}
+
+.tsss-btn:hover {
+  transform: translateY(-2px);
+}
+
+.tsss-btn:active {
+  transform: translateY(0);
+}
+
+.tsss-btn--pill {
+  border-radius: var(--tsss-radius-pill);
+}
+
+.tsss-btn--primary {
+  background: var(--tsss-grad-btn);
+  color: var(--tsss-text-inverse);
+  box-shadow: var(--tsss-btn-shadow);
+}
+
+.tsss-btn--primary:hover {
+  filter: brightness(1.08);
+  box-shadow: var(--tsss-btn-shadow-hover);
+}
+
+.tsss-btn--secondary {
+  background: var(--tsss-cloud-white);
+  color: var(--tsss-text);
+  border-color: var(--tsss-border-accent);
+  box-shadow: var(--tsss-shadow-sm);
+}
+
+.tsss-btn--secondary:hover {
+  background: #F6F1FF;
+  border-color: var(--tsss-accent);
+}
+
+.tsss-btn--block {
+  width: 100%;
+}
+
+/* ---------- Логотип ---------- */
+
+.tsss-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tsss-space-3);
+}
+
+.tsss-logo__img {
+  width: auto;
+  height: 64px;
+}
+
+/* ---------- Модалка регистрации ---------- */
+
+.tsss-modal {
+  width: min(30rem, calc(100vw - 2rem));
+  padding: 0;
+  border: 0;
+  border-radius: var(--tsss-radius-lg);
+  background: var(--tsss-cloud-white);
+  box-shadow: var(--tsss-shadow-lg);
+}
+
+.tsss-modal::backdrop {
+  background: rgba(46, 36, 72, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.tsss-modal__inner {
+  position: relative;
+  padding: var(--tsss-space-8);
+}
+
+.tsss-modal__close {
+  position: absolute;
+  top: var(--tsss-space-4);
+  right: var(--tsss-space-4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--tsss-radius-pill);
+  background: transparent;
+  color: var(--tsss-text-muted);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--tsss-transition), color var(--tsss-transition);
+}
+
+.tsss-modal__close:hover {
+  background: #F6F1FF;
+  color: var(--tsss-accent);
+}
+
+.tsss-modal__title {
+  margin-bottom: var(--tsss-space-2);
+  padding-right: 2.5rem;
+  font-size: 1.5rem;
+  font-weight: var(--tsss-fw-extrabold);
+  line-height: var(--tsss-lh-heading);
+  letter-spacing: var(--tsss-ls-tight);
+}
+
+.tsss-modal__text {
+  margin-bottom: var(--tsss-space-6);
+  font-size: var(--tsss-fs-small);
+  color: var(--tsss-text-muted);
+}
+
+/* ---------- Форма ---------- */
+
+.tsss-form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tsss-space-4);
+  margin-bottom: var(--tsss-space-6);
+}
+
+.tsss-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tsss-space-2);
+}
+
+.tsss-field__label {
+  font-size: var(--tsss-fs-small);
+  font-weight: var(--tsss-fw-semibold);
+}
+
+.tsss-field__input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--tsss-border);
+  border-radius: var(--tsss-radius-sm);
+  background: var(--tsss-clean-pearl);
+  transition: border-color var(--tsss-transition), background-color var(--tsss-transition);
+}
+
+.tsss-field__input:hover {
+  border-color: var(--tsss-border-accent);
+}
+
+.tsss-field__input:focus {
+  background: var(--tsss-cloud-white);
+  border-color: var(--tsss-accent);
+  outline: none;
+}
+
+/* :user-invalid подсвечивает ошибку только после попытки ввода, а не сразу при открытии */
+.tsss-field__input:user-invalid {
+  border-color: #D14343;
+}
+
+.tsss-field--checkbox {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--tsss-space-3);
+}
+
+.tsss-field__checkbox {
+  flex: 0 0 auto;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0.2rem 0 0;
+  accent-color: var(--tsss-accent);
+}
+
+.tsss-field--checkbox .tsss-field__label {
+  font-weight: var(--tsss-fw-regular);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--tsss-text-muted);
+}
+
+.tsss-form__success {
+  padding: var(--tsss-space-6) 0;
+  text-align: center;
+}
+
+.tsss-form__success-title {
+  margin-bottom: var(--tsss-space-2);
+  font-size: 1.25rem;
+  font-weight: var(--tsss-fw-extrabold);
+}
+
+.tsss-form__success-text {
+  font-size: var(--tsss-fs-small);
+  color: var(--tsss-text-muted);
+}
+
+.tsss-is-hidden {
+  display: none;
+}
+
+/* ---------- Карточка ----------
+   Цвета берутся из --tsss-tone-*, поэтому карточка одинаково работает
+   на светлой и тёмной секции. */
+
+.tsss-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tsss-space-3);
+  padding: var(--tsss-space-6);
+  border: 1px solid var(--tsss-tone-card-border);
+  border-radius: var(--tsss-radius-md);
+  background: var(--tsss-tone-card-bg);
+  box-shadow: var(--tsss-tone-card-shadow);
+  transition:
+    transform var(--tsss-transition),
+    border-color var(--tsss-transition),
+    box-shadow var(--tsss-transition);
+}
+
+.tsss-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--tsss-tone-card-border-hover);
+}
+
+.tsss-card__title {
+  font-size: var(--tsss-fs-h3);
+  font-weight: var(--tsss-fw-extrabold);
+  line-height: 1.25;
+  color: var(--tsss-tone-title);
+}
+
+.tsss-card__text {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--tsss-tone-muted);
+}
+
+/* Лид-фраза внутри абзаца: в доке она отделена тире, поэтому осталась
+   частью того же предложения, а не вынесена в отдельный заголовок. */
+.tsss-card__lead {
+  font-weight: var(--tsss-fw-extrabold);
+  color: var(--tsss-tone-title);
+}
+

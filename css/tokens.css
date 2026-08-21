@@ -1,0 +1,124 @@
+/* ============================================================
+   TOKENS — дизайн-токены TSSS AI (из брендбука Tessa AI)
+
+   ВАЖНО: страница переносится на ГетКурс, где есть свои стили.
+   Поэтому все переменные имеют префикс --tsss-, а все классы — tsss-.
+   Ничего глобального: селекторов по тегам (body, h1, *) в проекте нет.
+   ============================================================ */
+
+:root {
+  /* ---------- Палитра брендбука ---------- */
+  --tsss-ai-glow: #7FE8FF;
+  --tsss-lavender: #B88CFF;
+  --tsss-pastel-lilac: #D8C2FF;
+  --tsss-blush-pink: #F6C7E8;
+  --tsss-soft-orchid: #E8B8F8;
+  --tsss-clean-pearl: #F8F7FC;
+  --tsss-cloud-white: #FFFFFF;
+  --tsss-ink-violet: #4A4568;
+  --tsss-muted-gray: #8D86A8;
+  --tsss-night-plum: #2E2448;
+
+  /* ---------- Светлая сцена (фон первого экрана) ---------- */
+  --tsss-hero-bg: #EEEEF8;
+  --tsss-hero-bg-rgb: 238, 238, 248;
+
+  /* ---------- Роли текста ---------- */
+  --tsss-text: #2E2448;
+  --tsss-text-muted: #6B6590;
+  --tsss-text-inverse: #FFFFFF;
+
+  /* ---------- Акценты светлой сцены ---------- */
+  --tsss-accent: #6C3CE0;
+  --tsss-accent-deep: #4A1FA8;
+  --tsss-accent-cyan: #0E7490;
+
+  /* ---------- Акцент даты в плашке ---------- */
+  --tsss-accent-pink: #E8459B;
+
+  /* ---------- Тёмная сцена (секции section--dark) ---------- */
+  --tsss-night-deep: #0E0824;
+  --tsss-night: #17103A;
+  --tsss-night-raised: #241A4E;
+
+  /* ---------- Градиенты ----------
+     Насыщенные версии брендовых градиентов: пастель из брендбука на светлом
+     фоне не набирает контраст, поэтому те же переходы взяты глубже по тону. */
+  --tsss-grad-primary: linear-gradient(90deg, #7FE8FF 0%, #B88CFF 50%, #F6C7E8 100%);
+  /* Синий → фиолетовый → малиновый, по референсу для заголовка hero */
+  --tsss-grad-h1-light: linear-gradient(100deg, #3E7BFA 0%, #A855F7 52%, #E8459B 100%);
+  --tsss-grad-eyebrow: linear-gradient(90deg, #E8397F 0%, #4A6BE0 100%);
+  /* Версия акцентного градиента для тёмного фона: пастель из брендбука,
+     насыщенная светлая версия на тёмном читается тускло. */
+  --tsss-grad-h1-dark: linear-gradient(100deg, #7FE8FF 0%, #B88CFF 52%, #F6C7E8 100%);
+  --tsss-grad-btn: linear-gradient(90deg, #29C3F0 0%, #9B6BE4 52%, #F0509B 100%);
+
+  /* ---------- Типографика ---------- */
+  --tsss-font-display: 'Comfortaa', 'Manrope', system-ui, sans-serif;
+  --tsss-font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --tsss-fs-h1: clamp(2.4rem, 1.2rem + 5.2vw, 5.6rem);
+  --tsss-fs-h2: clamp(1.85rem, 1.2rem + 2.6vw, 3.25rem);
+  --tsss-fs-h3: clamp(1.15rem, 1rem + 0.7vw, 1.5rem);
+  --tsss-fs-lead: clamp(1.15rem, 1.05rem + 0.7vw, 1.5rem);
+  --tsss-fs-body: 1rem;
+  --tsss-fs-small: 0.875rem;
+  --tsss-fs-eyebrow: 0.8125rem;
+
+  --tsss-lh-tight: 0.9;
+  --tsss-lh-heading: 1.2;
+  --tsss-lh-body: 1.6;
+
+  --tsss-fw-regular: 400;
+  --tsss-fw-medium: 500;
+  --tsss-fw-semibold: 600;
+  --tsss-fw-bold: 700;
+  --tsss-fw-extrabold: 800;
+
+  --tsss-ls-tight: -0.02em;
+  --tsss-ls-wide: 0.08em;
+
+  /* ---------- Сетка и отступы ---------- */
+  --tsss-container: 1280px;
+  --tsss-gutter: clamp(1rem, 0.4rem + 2.4vw, 2.5rem);
+
+  --tsss-space-2: 0.5rem;
+  --tsss-space-3: 0.75rem;
+  --tsss-space-4: 1rem;
+  --tsss-space-6: 1.5rem;
+  --tsss-space-8: 2rem;
+  --tsss-space-12: 3rem;
+  --tsss-space-16: 4rem;
+
+  /* ---------- Радиусы ---------- */
+  --tsss-radius-sm: 8px;
+  --tsss-radius-md: 16px;
+  --tsss-radius-lg: 24px;
+  --tsss-radius-pill: 999px;
+
+  /* ---------- Тени ---------- */
+  --tsss-shadow-sm: 0 2px 8px rgba(46, 36, 72, 0.06);
+  --tsss-shadow-md: 0 8px 24px rgba(46, 36, 72, 0.10);
+  --tsss-shadow-lg: 0 20px 48px rgba(46, 36, 72, 0.16);
+  /* box-shadow не умеет градиент напрямую, поэтому свечение имитировано
+     двумя цветными тенями — циан слева (начало градиента), малиновый справа
+     (конец). Размытие взято намного больше смещения (40px против 4px),
+     иначе тень не успевает растушеваться и по краям кнопки видна её же
+     резкая прямоугольная граница, торчащая как «линия». */
+  --tsss-btn-shadow:
+    -4px 6px 40px rgba(41, 195, 240, 0.4),
+    4px 6px 40px rgba(240, 80, 155, 0.4),
+    0 4px 12px rgba(46, 36, 72, 0.12);
+  --tsss-btn-shadow-hover:
+    -4px 8px 48px rgba(41, 195, 240, 0.55),
+    4px 8px 48px rgba(240, 80, 155, 0.55),
+    0 5px 14px rgba(46, 36, 72, 0.16);
+
+  /* ---------- Границы и фокус ---------- */
+  --tsss-border: rgba(46, 36, 72, 0.12);
+  --tsss-border-accent: rgba(108, 60, 224, 0.40);
+  --tsss-focus-ring: #6C3CE0;
+
+  /* ---------- Прочее ---------- */
+  --tsss-transition: 0.25s ease;
+}

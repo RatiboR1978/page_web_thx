@@ -1,0 +1,741 @@
+/* ============================================================
+   SECTIONS — секции страницы «Спасибо».
+   Первый экран (hero) и общие стили секций перенесены из проекта
+   лендинга регистрации без изменений — общий визуальный язык TSSS AI.
+   Ниже, после «ОБЩИХ СТИЛЕЙ СЕКЦИЙ», идут собственные блоки этой
+   страницы: tsss-step («Остался один шаг») и tsss-next («Что дальше»).
+   ============================================================ */
+
+/* ---------- Первый экран ---------- */
+
+.tsss-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-top: var(--tsss-space-8);
+  padding-bottom: var(--tsss-space-16);
+  background-color: var(--tsss-hero-bg);
+  color: var(--tsss-text);
+}
+
+.tsss-hero__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.tsss-hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.tsss-hero__logo {
+  margin-bottom: var(--tsss-space-6);
+}
+
+/* Плашка с датой: интерьер по-настоящему прозрачный, видна только градиентная
+   рамка. Рамка нарисована отдельным ::before с mask-composite: exclude —
+   двухслойный background (padding-box/border-box) для этого не годится:
+   прозрачный слой не «перекрывает» то, что под ним, поэтому нижний
+   border-box-слой всё равно просвечивал бы по всей площади, а не только в кольце. */
+.tsss-hero__eyebrow {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  /* На одной строке (десктоп) не влияет — контент и так занимает всю ширину.
+     На мобильных пилюля переносится в две строки, и без этого текст каждой
+     строки прижимался к левому краю пилюли вместо центра. */
+  justify-content: center;
+  gap: 0.9em;
+  margin-bottom: var(--tsss-space-6);
+  padding: 0.75em 1.5em;
+  border-radius: var(--tsss-radius-pill);
+  font-size: 1rem;
+  font-weight: var(--tsss-fw-extrabold);
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.tsss-hero__eyebrow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: var(--tsss-grad-eyebrow);
+  /* mask вырезает всё, кроме кольца толщиной в padding псевдоэлемента:
+     первый слой (content-box) исключается из второго (полная площадь) */
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.tsss-hero__eyebrow-label {
+  color: var(--tsss-text);
+}
+
+.tsss-hero__eyebrow-date {
+  background-image: var(--tsss-grad-eyebrow);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Разделитель перед датой — псевдоэлемент с собственным полем, а не пробел
+   внутри текста: так гарантирован видимый зазор, и точка не остаётся сиротой
+   в начале строки при переносе на мобильных (переносится вместе с датой).
+   Селектор смежного элемента (label + date), а не просто .eyebrow-date:
+   точка — это разделитель МЕЖДУ лейблом и датой, и без лейбла в разметке
+   (сейчас в пилюле только дата) ей нечего разделять — торчала одна в начале. */
+.tsss-hero__eyebrow-label + .tsss-hero__eyebrow-date::before {
+  content: '·';
+  margin-right: 0.9em;
+  /* У родителя color: transparent (заливка градиентом через background-clip:
+     text) — точке это не нужно, поэтому цвет переопределён явно. */
+  color: var(--tsss-accent-pink);
+  -webkit-text-fill-color: var(--tsss-accent-pink);
+}
+
+.tsss-hero__title {
+  margin-bottom: var(--tsss-space-4);
+  /* Меньше токена --tsss-fs-h1: тот рассчитан на короткий заголовок
+     лендинга, а здесь в тот же h1 добавлена ещё и строка с названием
+     вебинара — на полном размере токена «Вы зарегистрированы» выходило
+     непропорционально огромным. */
+  font-size: clamp(2rem, 1.1rem + 3.6vw, 3.75rem);
+  font-weight: var(--tsss-fw-extrabold);
+  line-height: var(--tsss-lh-tight);
+  letter-spacing: var(--tsss-ls-tight);
+  /* На лендинге заголовок собран из нескольких слов и переносится по
+     пробелам. Здесь акцентная часть — одно длинное слово
+     «зарегистрированы»: без переноса оно шире экрана на узких вьюпортах
+     и вылезает за viewport. overflow-wrap разрешает перенос только когда
+     слово не помещается, не трогая многословные заголовки. */
+  overflow-wrap: break-word;
+}
+
+/* «Вы зарегистрированы на вебинар» — одна строка, один размер, без
+   акцентов: это просто продолжение первой строки заголовка тем же
+   начертанием. Цвет и кегль наследуются от .tsss-hero__title, здесь
+   ничего не переопределяем. */
+.tsss-hero__title-line {
+  display: block;
+  /* Своя, независимая от h1 величина: на размере заголовка эта фраза
+     физически не помещается в одну строку в колонке текста (~538px на
+     десктопе). vw-множитель подобран так, чтобы при любой ширине
+     контейнера строка укладывалась в доступное место без переноса. */
+  font-size: clamp(1.05rem, 6.5vw, 2.5rem);
+  white-space: nowrap;
+}
+
+/* Название вебинара — отдельная строка под основным текстом заголовка,
+   с фирменным градиентом (как раньше выделялось акцентное слово на
+   лендинге). display: block, а не inline-block на всю фразу целиком:
+   здесь это самостоятельная короткая строка, не часть текста над ней,
+   так что многострочного «радужного» разъезжания цвета можно не бояться
+   даже если она перенесётся на телефоне. font-size в em от размера h1 —
+   тогда она масштабируется вместе с заголовком на любом брейкпоинте. */
+.tsss-hero__title-accent {
+  display: block;
+  margin-top: var(--tsss-space-4);
+  /* Не в em от h1 (как раньше) — тот расчёт давал размер МЕНЬШЕ, чем у
+     чёрной строки .tsss-hero__title-line, а градиентный текст должен
+     быть крупнее. Своя vw-шкала, независимая от title-line: она не
+     обязана укладываться в одну строку, поэтому запас на бо́льший кегль
+     без риска переполнения. */
+  /* Уменьшено (было clamp(1.5rem, 1.1rem + 5.5vw, 3.8rem)) — на капсе
+     фраза в 3 слова не помещалась в две строки колонки текста. Коэффициент
+     подобран так, чтобы «Нейросети: от навыка» и «к заработку» укладывались
+     каждое в свою строку. */
+  /* Подобрано бисекцией по реальной ширине колонки на каждом брейкпоинте
+     (480px фикс от ~560px до 1199px, дальше сжимается к мобильным), чтобы
+     фраза не расползалась на 3 строки — с запасом ~4% от найденного предела. */
+  font-size: clamp(1.77rem, 1.45rem + 1.37vw, 2.47rem);
+  font-weight: var(--tsss-fw-extrabold);
+  line-height: 1.25;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  background-image: var(--tsss-grad-h1-light);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tsss-hero__text {
+  max-width: 34em;
+  /* Не переиспользуем --tsss-fs-small: он общий с модалкой и подписью
+     подарка, а этому тексту увеличили размер отдельно от них. */
+  font-size: 1.2rem;
+  line-height: 1.55;
+  color: var(--tsss-text-muted);
+}
+
+.tsss-hero__text + .tsss-hero__text {
+  margin-top: var(--tsss-space-4);
+}
+
+.tsss-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tsss-space-3);
+  margin-top: var(--tsss-space-8);
+}
+
+/* Подарок: иконка слева, две строки текста справа */
+.tsss-hero__note {
+  display: flex;
+  align-items: center;
+  gap: var(--tsss-space-3);
+  margin-top: var(--tsss-space-6);
+  max-width: 32em;
+  text-align: left;
+}
+
+.tsss-hero__note-icon {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+}
+
+.tsss-hero__note-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+}
+
+/* Свой размер, а не общий --tsss-fs-small: тот же токен использует модалка,
+   трогать его здесь означало бы менять и её тексты тоже. */
+.tsss-hero__note-lead {
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--tsss-text-muted);
+}
+
+.tsss-hero__note-gift {
+  font-size: 1rem;
+  font-weight: var(--tsss-fw-bold);
+  line-height: 1.35;
+  /* Тот же градиент, что у слов «от навыка к заработку» в заголовке */
+  background-image: var(--tsss-grad-h1-light);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tsss-hero__media {
+  width: 100%;
+  margin-top: var(--tsss-space-8);
+}
+
+.tsss-hero__img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--tsss-radius-lg);
+}
+
+/* ---------- Планшет и мобильные: картинка отдельным блоком ---------- */
+
+@media (max-width: 1199px) {
+  .tsss-hero {
+    padding-top: var(--tsss-space-8);
+    padding-bottom: var(--tsss-space-8);
+    text-align: center;
+  }
+
+  .tsss-hero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* display: contents растворяет обёртку, чтобы порядок задавался через order */
+  .tsss-hero__content {
+    display: contents;
+  }
+
+  .tsss-hero__logo { order: 1; }
+  .tsss-hero__eyebrow { order: 2; }
+  .tsss-hero__title { order: 3; }
+  .tsss-hero__media { order: 5; }
+  .tsss-hero__actions { order: 6; }
+  .tsss-hero__note { order: 7; }
+  .tsss-hero__text { order: 8; }
+
+  .tsss-hero__logo {
+    margin-bottom: var(--tsss-space-4);
+  }
+
+  .tsss-hero__title,
+  .tsss-hero__text,
+  .tsss-hero__note {
+    max-width: 30rem;
+    /* Ширина этих блоков в колоночном флекс-контейнере (.tsss-hero__inner)
+       по умолчанию считается «по содержимому» (shrink-to-fit), а не по
+       доступному месту. Для заголовка это ломается на слове
+       «зарегистрированы»: оно не помещается ни в 30rem, ни в экран, и
+       shrink-to-fit всё равно берёт его полную ширину вместо переноса.
+       width: 100% явно отдаёт блоку всю доступную ширину контейнера —
+       тогда overflow-wrap переносит слово по границе этой ширины. */
+    width: 100%;
+    min-width: 0;
+  }
+
+  .tsss-hero__eyebrow {
+    margin-bottom: var(--tsss-space-4);
+  }
+
+  /* Компактнее: меньше паддинги, кегль и зазор, чем в расчёте под десктоп */
+  .tsss-hero__eyebrow {
+    gap: 0.5em;
+    padding: 0.55em 1.1em;
+    font-size: 0.8125rem;
+  }
+
+  /* Пилюля переносится на две строки, и точка-разделитель перед датой
+     оказывается сиротой в начале второй строки — на десктопе (одна строка)
+     она разделяет соседние слова, здесь только мешает. */
+  .tsss-hero__eyebrow-date::before {
+    content: none;
+  }
+
+  .tsss-hero__media {
+    width: min(100vw, 34rem);
+    margin-top: 0;
+    margin-bottom: var(--tsss-space-2);
+  }
+
+  .tsss-hero__actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    margin-top: var(--tsss-space-4);
+  }
+
+  .tsss-hero .tsss-btn {
+    width: min(24rem, 92%);
+    padding-inline: var(--tsss-space-4);
+    font-size: 0.9375rem;
+  }
+
+  /* Подарок центрируем целиком, но строки внутри держим по левому краю */
+  .tsss-hero__note {
+    justify-content: center;
+    margin-top: var(--tsss-space-4);
+  }
+
+  .tsss-hero__note-icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .tsss-hero__note-lead,
+  .tsss-hero__note-gift {
+    font-size: 0.875rem;
+  }
+
+  .tsss-hero__text {
+    /* Меньше базового 1.2rem: на узких экранах тот же размер, что и на
+       десктопе, выглядел слишком крупным для сплошного абзаца. */
+    font-size: 1rem;
+    margin-top: var(--tsss-space-6);
+  }
+
+  .tsss-hero__text + .tsss-hero__text {
+    margin-top: var(--tsss-space-3);
+  }
+}
+
+@media (max-width: 767px) {
+  /* Раньше секция держала полный экран (100svh) под картинку во весь рост.
+     Без большого блока текста под ней это было лишней высотой — секция
+     сжимается до содержимого и своих паддингов. */
+
+  /* На мобильном картинку маскота убираем совсем — просто серый фон,
+     без иллюстрации. Тот же оттенок, что у серых секций страницы
+     (.tsss-section--grey), чтобы не вводить в палитру ещё один серый. */
+  .tsss-hero {
+    background-color: #F3F2FB;
+  }
+
+  .tsss-hero__media {
+    display: none;
+  }
+}
+
+/* ---------- Десктоп: картинка фоном секции ----------
+   Размеры завязаны на --tsss-u, чтобы блок текста сохранял пропорции
+   относительно маскота при любой высоте окна. 1.777 — соотношение сторон
+   фоновой картинки; при замене картинки это число нужно пересчитать. */
+
+@media (min-width: 1200px) {
+  .tsss-hero {
+    --tsss-hw: min(100vw, 100svh * 1.777);
+    --tsss-cw: min(var(--tsss-hw), var(--tsss-container));
+    --tsss-u: calc(var(--tsss-cw) / 100);
+
+    /* Высота секции меньше, чем «в полный рост картинки» (100vw / 1.777):
+       без большого блока текста под заголовком полноразмерный первый экран
+       был лишним. 0.62 — во сколько раз ниже; cover просто обрежет кадр
+       сверху и снизу вместо того, чтобы растягивать секцию под него. */
+    min-height: min(64svh, calc(100vw / 1.777 * 0.62));
+    padding: 0;
+  }
+
+  .tsss-hero--with-bg {
+    /* Единственный доступный формат картинки — PNG, поэтому без
+       image-set: запасных форматов под него нет. Светлая шторка слева
+       гасит картинку под текстом, к центру уходит в прозрачность. */
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(var(--tsss-hero-bg-rgb), 1) 0%,
+        rgba(var(--tsss-hero-bg-rgb), 1) 24%,
+        rgba(var(--tsss-hero-bg-rgb), 0.92) 36%,
+        rgba(var(--tsss-hero-bg-rgb), 0.68) 45%,
+        rgba(var(--tsss-hero-bg-rgb), 0.34) 52%,
+        rgba(var(--tsss-hero-bg-rgb), 0.10) 57%,
+        rgba(var(--tsss-hero-bg-rgb), 0) 62%
+      ),
+      url('../assets/img/exec-6a95fca8-2097-4913-81cb-a1cfe33183a4.png');
+    /* contain, а не cover: секция ниже, чем пропорции картинки, и cover
+       обрезал маскота сверху и снизу. contain показывает его целиком;
+       пустые поля сверху/снизу не видны — фон картинки (#EDEEF6) почти
+       совпадает с --tsss-hero-bg секции. */
+    background-size: contain;
+    background-position: right center;
+    background-repeat: no-repeat;
+  }
+
+  /* На десктопе картинка уже в фоне — отдельный <img> не нужен */
+  .tsss-hero--with-bg .tsss-hero__media {
+    display: none;
+  }
+
+  .tsss-hero__inner {
+    padding-block: calc(var(--tsss-u) * 2.4);
+  }
+
+  .tsss-hero .tsss-container {
+    padding-inline: calc(var(--tsss-u) * 4);
+  }
+
+  .tsss-hero__logo {
+    margin-bottom: calc(var(--tsss-u) * 3.2);
+  }
+
+  .tsss-logo__img {
+    height: calc(var(--tsss-u) * 4.4);
+  }
+
+  .tsss-hero__eyebrow {
+    font-size: calc(var(--tsss-u) * 1.28);
+    margin-bottom: calc(var(--tsss-u) * 2.6);
+  }
+
+  .tsss-hero__title {
+    /* Было 5.8 — с названием вебинара внутри того же h1 это слишком
+       крупно. 4.1 держит «Вы зарегистрированы» заметным, но не на весь экран. */
+    font-size: calc(var(--tsss-u) * 4.1);
+    max-width: calc(var(--tsss-u) * 42);
+    margin-bottom: calc(var(--tsss-u) * 2.2);
+  }
+
+  .tsss-hero__title-line {
+    /* 2.4u вместо vw-заглушки из базового правила: измерено так, чтобы
+       «Вы зарегистрированы на вебинар» укладывалось в те же 42u ширины
+       колонки, что и у самого заголовка (max-width выше). */
+    font-size: calc(var(--tsss-u) * 2.6);
+  }
+
+  .tsss-hero__title-accent {
+    /* Больше, чем 2.6u у title-line — градиентная строка крупнее чёрной. */
+    font-size: calc(var(--tsss-u) * 3.46);
+  }
+
+  .tsss-hero__text {
+    font-size: calc(var(--tsss-u) * 1.3);
+    /* Ширина контейнера — как у заголовка, чтобы подзаголовок и текст
+       не были у́же основного текстового блока hero. */
+    max-width: calc(var(--tsss-u) * 42);
+  }
+
+  .tsss-hero__text + .tsss-hero__text {
+    margin-top: calc(var(--tsss-u) * 1.2);
+  }
+
+  .tsss-hero__actions {
+    gap: calc(var(--tsss-u) * 0.96);
+    margin-top: calc(var(--tsss-u) * 2.6);
+  }
+
+  .tsss-hero .tsss-btn {
+    font-size: calc(var(--tsss-u) * 1.32);
+    padding: calc(var(--tsss-u) * 1.75) calc(var(--tsss-u) * 3.7);
+  }
+
+  .tsss-hero__note {
+    gap: calc(var(--tsss-u) * 1.1);
+    max-width: calc(var(--tsss-u) * 38);
+    margin-top: calc(var(--tsss-u) * 2.2);
+  }
+
+  .tsss-hero__note-icon {
+    width: calc(var(--tsss-u) * 3.6);
+    height: calc(var(--tsss-u) * 3.6);
+  }
+
+  .tsss-hero__note-lead,
+  .tsss-hero__note-gift {
+    font-size: calc(var(--tsss-u) * 0.96);
+  }
+}
+
+/* ============================================================
+   ОБЩИЕ СТИЛИ СЕКЦИЙ
+   ============================================================ */
+
+.tsss-section {
+  /* Было clamp(3.5rem, 2rem + 6vw, 7rem) — рассчитано на секции лендинга
+     с крупными блоками контента. На этой странице секции короче, и с тем
+     же отступом сверху/снизу выглядели неоправданно просторными. */
+  padding-block: clamp(2.5rem, 1.5rem + 3.5vw, 4.5rem);
+  background: var(--tsss-tone-bg);
+  color: var(--tsss-tone-text);
+}
+
+.tsss-section__title {
+  margin-bottom: var(--tsss-space-8);
+  font-size: var(--tsss-fs-h2);
+  font-weight: var(--tsss-fw-extrabold);
+  line-height: 1.1;
+  letter-spacing: var(--tsss-ls-tight);
+  color: var(--tsss-tone-title);
+  text-wrap: balance;
+}
+
+/* Когда за заголовком идёт лид, отступ под заголовком сокращаем — они
+   читаются как одна группа. Через :has(), а не отрицательным margin у лида:
+   так правило говорит о причине, а не компенсирует чужой отступ. */
+.tsss-section__title:has(+ .tsss-section__lead) {
+  margin-bottom: var(--tsss-space-4);
+}
+
+.tsss-section__lead {
+  margin-bottom: var(--tsss-space-8);
+  max-width: 46rem;
+  font-size: var(--tsss-fs-lead);
+  font-weight: var(--tsss-fw-semibold);
+  line-height: 1.4;
+  color: var(--tsss-tone-title);
+}
+
+.tsss-section__text {
+  max-width: 46rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--tsss-tone-muted);
+}
+
+.tsss-section__text + .tsss-section__text {
+  margin-top: var(--tsss-space-4);
+}
+
+.tsss-section__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tsss-space-3);
+  margin-top: var(--tsss-space-8);
+}
+
+
+/* ============================================================
+   ОСТАЛСЯ ОДИН ШАГ
+   Всё по центру страницы в один столбец: текст, кнопки мессенджеров
+   и обложка подарка выстроены друг под другом.
+   ============================================================ */
+
+.tsss-step__inner {
+  display: flex;
+  flex-direction: column;
+  /* stretch, а не center: .tsss-step__content должен занимать всю ширину
+     секции, иначе его ширину диктует самый узкий ребёнок (текст-лид), и
+     строке из трёх кнопок мессенджеров не хватает места — она переносится
+     на второй ряд, хотя место в контейнере есть. */
+  align-items: stretch;
+  gap: var(--tsss-space-8);
+  text-align: center;
+}
+
+.tsss-step__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tsss-step__content .tsss-section__lead {
+  /* Шире дефолтных 46rem у .tsss-section__lead: при полноширинном
+     контейнере узкий текст выглядел потерянным на фоне строки кнопок. */
+  max-width: 52rem;
+}
+
+.tsss-step__media {
+  display: flex;
+  justify-content: center;
+}
+
+.tsss-step__img {
+  width: min(100%, 20rem);
+  border-radius: var(--tsss-radius-md);
+  box-shadow: var(--tsss-tone-card-shadow);
+}
+
+.tsss-step__label {
+  margin-top: var(--tsss-space-2);
+  margin-bottom: var(--tsss-space-4);
+  font-size: var(--tsss-fs-small);
+  font-weight: var(--tsss-fw-bold);
+  letter-spacing: var(--tsss-ls-wide);
+  text-transform: uppercase;
+  color: var(--tsss-tone-muted);
+}
+
+/* Три кнопки-мессенджера строго в один ряд: сетка из трёх равных колонок
+   вместо flex-wrap, чтобы кнопки не переносились на два ряда, пока для
+   них физически есть место, а сжимались как единая группа. На мобильных
+   ряд ужимается до нечитаемого — там сетка превращается в столбик. */
+.tsss-step__choice {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--tsss-space-3);
+  width: 100%;
+  max-width: 42rem;
+  margin-inline: auto;
+  margin-bottom: var(--tsss-space-6);
+}
+
+.tsss-step__btn {
+  /* Паддинги базовой .tsss-btn (2.75rem по бокам) рассчитаны на одну
+     кнопку на всю ширину, а не на три в ряд: с ними в колонке ~220px
+     тексту "ВКОНТАКТЕ" не остаётся места. Меньше горизонтальный паддинг
+     — оставляем ряд читаемым на планшетных ширинах. */
+  padding-inline: var(--tsss-space-4);
+  font-size: 1.0625rem;
+  gap: var(--tsss-space-3);
+}
+
+.tsss-step__btn-icon {
+  width: 1.85rem;
+  height: 1.85rem;
+}
+
+/* Иконка ВКонтакте пришла чёрным контуром на прозрачном фоне — на синей
+   кнопке это низкий контраст. Перекрашиваем в белый тем же приёмом, что
+   и для чёрных SVG-иконок без доступа к их разметке. Telegram и MAX
+   свои цвета уже несут в самом файле, их не трогаем. */
+.tsss-step__btn--vk .tsss-step__btn-icon {
+  filter: brightness(0) invert(1);
+}
+
+/* Цвета кнопок — фирменные цвета самих мессенджеров, а не общий
+   брендовый градиент TSSS: так кнопка сразу читается как «это Telegram»,
+   «это ВКонтакте», «это MAX», ещё до текста. */
+/* Иконка Telegram — цельная синяя окружность, не прозрачный глиф. На
+   градиентной кнопке был виден шов между её плоским синим и переходом
+   градиента. Заливка кнопки — тот же плоский синий, что и сама иконка,
+   тогда круг иконки сливается с кнопкой и виден только белый самолётик. */
+.tsss-step__btn--telegram {
+  background: #28A8E9;
+  box-shadow: 0 10px 28px rgba(40, 168, 233, 0.35);
+}
+
+.tsss-step__btn--telegram:hover {
+  box-shadow: 0 12px 32px rgba(40, 168, 233, 0.48);
+}
+
+/* Фирменный синий ВКонтакте (ребрендинг 2021 года) */
+.tsss-step__btn--vk {
+  background: #0077FF;
+  box-shadow: 0 10px 28px rgba(0, 119, 255, 0.35);
+}
+
+.tsss-step__btn--vk:hover {
+  box-shadow: 0 12px 32px rgba(0, 119, 255, 0.48);
+}
+
+/* Фирменный градиент MAX («Синий гигант» → «Пурпурная туманность»,
+   брендбук go.max.ru/brandbook) */
+.tsss-step__btn--max {
+  background: linear-gradient(90deg, #471AFF 0%, #9500FF 100%);
+  box-shadow: 0 10px 28px rgba(71, 26, 255, 0.35);
+}
+
+.tsss-step__btn--max:hover {
+  box-shadow: 0 12px 32px rgba(71, 26, 255, 0.48);
+}
+
+/* Примечание про 10 секунд: иконка подарка слева, текст справа —
+   тот же приём, что .tsss-hero__note на лендинге. */
+.tsss-step__note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--tsss-space-3);
+  max-width: 32em;
+}
+
+.tsss-step__note-icon {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+}
+
+.tsss-step__note-text {
+  font-size: var(--tsss-fs-small);
+  line-height: 1.4;
+  color: var(--tsss-tone-muted);
+}
+
+@media (max-width: 560px) {
+  .tsss-step__choice {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   ЧТО ДАЛЬШЕ
+   Тот же центрированный столбец, но на тёмной сцене — закрывающий
+   экран страницы, по аналогии с tsss-final на лендинге.
+   ============================================================ */
+
+.tsss-next__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--tsss-space-8);
+  text-align: center;
+}
+
+.tsss-next__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tsss-next__media {
+  display: flex;
+  justify-content: center;
+}
+
+.tsss-next__img {
+  width: min(100%, 20rem);
+  border-radius: var(--tsss-radius-md);
+}

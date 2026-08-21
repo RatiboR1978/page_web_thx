@@ -1,0 +1,175 @@
+/* ============================================================
+   BASE — локальный сброс и типографика.
+
+   Всё вложено в .tsss-page / .tsss-modal, чтобы стили ГетКурса
+   не ломались нашими правилами и наоборот.
+   ============================================================ */
+
+.tsss-page,
+.tsss-page *,
+.tsss-page *::before,
+.tsss-page *::after,
+.tsss-modal,
+.tsss-modal *,
+.tsss-modal *::before,
+.tsss-modal *::after {
+  box-sizing: border-box;
+}
+
+.tsss-page,
+.tsss-modal {
+  margin: 0;
+  font-family: var(--tsss-font-body);
+  font-size: var(--tsss-fs-body);
+  font-weight: var(--tsss-fw-regular);
+  line-height: var(--tsss-lh-body);
+  color: var(--tsss-text);
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Сбрасываем только внутри своего скоупа — по классам, не по тегам.
+   Теги обёрнуты в :where() — у него специфичность всегда 0, поэтому сброс
+   не перебивает margin компонентных классов вроде .tsss-hero__eyebrow, даже
+   если тот элемент технически <p>. Без :where() селектор «.класс + тег» весит
+   больше, чем «.класс» самого компонента, и margin компонента гасится до 0
+   независимо от порядка файлов — именно так уже ловили баг с eyebrow. */
+.tsss-page :where(h1, h2, h3, p, figure),
+.tsss-modal :where(h2, p) {
+  margin: 0;
+}
+
+/* height здесь намеренно не задаём: селектор с тегом весит больше, чем .tsss-logo__img,
+   и перебивал бы размеры компонентов. */
+.tsss-page img,
+.tsss-modal img {
+  display: block;
+  max-width: 100%;
+}
+
+/* height: auto — отдельным правилом через :where(), чтобы держать пропорции
+   у картинок без своего размера в CSS (аналогично сбросу тегов выше).
+   Без этого атрибут height из разметки остаётся жёстким числом, пока
+   max-width: 100% выше сжимает только ширину — картинка расплющивается.
+   :where(img) не добавляет специфичности, поэтому любой конкретный класс
+   (.tsss-logo__img, .tsss-basics__icon и т.п.) по-прежнему держит свой размер. */
+.tsss-page :where(img),
+.tsss-modal :where(img) {
+  height: auto;
+}
+
+/* :where() — та же причина, что и в сбросе заголовков выше: тег внутри него
+   не добавляет специфичности, поэтому компонентный класс (например,
+   .tsss-btn--primary с color: white) продолжает перебивать этот сброс. Без
+   :where() `.tsss-page button` (класс+тег) весит больше, чем `.tsss-btn--primary`
+   (только класс), и color: inherit гасил белый цвет текста кнопки — ровно
+   тот же баг, что раньше ловили на margin у <p>. */
+.tsss-page :where(a),
+.tsss-modal :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tsss-page :where(button),
+.tsss-modal :where(button, input, label) {
+  font: inherit;
+  color: inherit;
+}
+
+/* Видимый фокус для клавиатуры */
+.tsss-page :focus-visible,
+.tsss-modal :focus-visible {
+  outline: 2px solid var(--tsss-focus-ring);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Контейнер ---------- */
+
+.tsss-container {
+  width: 100%;
+  max-width: var(--tsss-container);
+  margin-inline: auto;
+  padding-inline: var(--tsss-gutter);
+}
+
+/* ---------- Утилиты ---------- */
+
+/* Градиентная заливка текста. Слово остаётся текстом — копируется и читается скринридером. */
+.tsss-grad-text {
+  background-image: var(--tsss-grad-h1-light);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tsss-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Блокировка прокрутки под открытой модалкой.
+   Класс вешается на <html>, а не на body — ГетКурс свои стили держит на body. */
+.tsss-scroll-lock {
+  overflow: hidden;
+}
+
+/* ============================================================
+   ТОНОВЫЕ СХЕМЫ СЕКЦИЙ
+
+   Класс секции переопределяет набор --tsss-tone-*, а все компоненты
+   внутри (карточки, заглушки, заголовки) написаны только через эти
+   переменные. Поэтому одна и та же карточка работает и на светлом,
+   и на тёмном фоне без дублирования правил.
+   ============================================================ */
+
+.tsss-section--light,
+.tsss-section--grey {
+  --tsss-tone-title: var(--tsss-text);
+  --tsss-tone-text: var(--tsss-text);
+  --tsss-tone-muted: var(--tsss-text-muted);
+  --tsss-tone-accent-grad: var(--tsss-grad-h1-light);
+  --tsss-tone-card-bg: #FFFFFF;
+  --tsss-tone-card-border: rgba(46, 36, 72, 0.10);
+  --tsss-tone-card-shadow: 0 10px 28px rgba(46, 36, 72, 0.08);
+  --tsss-tone-card-border-hover: rgba(108, 60, 224, 0.40);
+}
+
+.tsss-section--light {
+  --tsss-tone-bg: #FFFFFF;
+  --tsss-tone-card-bg: #FAF9FE;
+}
+
+.tsss-section--grey {
+  --tsss-tone-bg: #F3F2FB;
+}
+
+.tsss-section--dark {
+  --tsss-tone-bg: var(--tsss-night);
+  --tsss-tone-title: var(--tsss-cloud-white);
+  --tsss-tone-text: #DCD7EE;
+  --tsss-tone-muted: #A9A1C8;
+  --tsss-tone-accent-grad: var(--tsss-grad-h1-dark);
+  --tsss-tone-card-bg: rgba(255, 255, 255, 0.05);
+  --tsss-tone-card-border: rgba(184, 140, 255, 0.25);
+  --tsss-tone-card-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+  --tsss-tone-card-border-hover: rgba(184, 140, 255, 0.6);
+  /* Фокус на тёмном: фиолетовый из светлой схемы почти не виден */
+  --tsss-focus-ring: var(--tsss-ai-glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tsss-page *,
+  .tsss-modal * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
